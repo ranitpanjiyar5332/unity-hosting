@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Pro | Ultra Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        
+        body { background: #020202; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+
+        /* Dynamic Background */
+        .bg-glow {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at 50% -10%, #1e40af 0%, #020202 80%);
+            z-index: -1;
+        }
+
+        /* 3D Glass Card */
+        .ultra-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(50px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4rem;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Futuristic Input */
+        .input-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .input-box:focus-within {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Circle Interactive Buttons */
+        .circle-action {
+            width: 65px; height: 65px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            transition: 0.3s all ease;
+            cursor: pointer;
+        }
+
+        .circle-action:hover {
+            background: #3b82f6;
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Drag & Drop Area */
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 2.5rem;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .upload-area.active {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-glow"></div>
+
+    <div class="ultra-card w-full max-w-6xl flex flex-col lg:flex-row overflow-hidden">
+        
+        <div class="w-full lg:w-[38%] p-14 bg-white/[0.01] border-r border-white/5 flex flex-col justify-between">
+            <div>
+                <div class="mb-14">
+                    <div class="h-14 w-14 bg-blue-600 rounded-3xl flex items-center justify-center shadow-2xl shadow-blue-600/30 mb-8">
+                        <i class="fas fa-layer-group text-2xl text-white"></i>
+                    </div>
+                    <h1 class="text-4xl font-extrabold italic tracking-tighter uppercase leading-none">Complete<br><span class="text-blue-500">Node Order</span></h1>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2">Instance Configuration</p>
+                        <h2 id="plan-name" class="text-2xl font-black italic uppercase text-white">Premium Cloud</h2>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2">Total Estimated</p>
+                        <div id="plan-price" class="text-5xl font-black italic text-blue-500">Rs. 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-10 flex items-center gap-4 text-gray-500">
+                <i class="fas fa-fingerprint text-2xl"></i>
+                <p class="text-[9px] font-bold uppercase tracking-widest leading-tight">End-to-End Encrypted<br>Database Sync</p>
+            </div>
+        </div>
+
+        <div class="flex-1 p-14">
+            <form id="proCheckoutForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="input-box px-8 py-5">
+                        <label class="text-[9px] font-black uppercase text-blue-500 block mb-1">Discord Identifier</label>
+                        <input type="text" id="discord" placeholder="Username#0000" class="bg-transparent border-none outline-none w-full text-sm font-bold text-white" required>
+                    </div>
+                    <div class="input-box px-8 py-5">
+                        <label class="text-[9px] font-black uppercase text-blue-500 block mb-1">System Password</label>
+                        <input type="password" id="password" placeholder="••••••••" class="bg-transparent border-none outline-none w-full text-sm font-bold text-white" required>
+                    </div>
+                </div>
+
+                <div class="input-box px-8 py-5">
+                    <label class="text-[9px] font-black uppercase text-blue-500 block mb-1">Communication Email</label>
+                    <input type="email" id="email" placeholder="example@unitypro.com" class="bg-transparent border-none outline-none w-full text-sm font-bold text-white" required>
+                </div>
+
+                <div class="py-4">
+                    <div class="flex items-center gap-10">
+                        <div class="flex-1">
+                            <h4 class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-4 italic">Merchant Authentication</h4>
+                            <div class="flex items-center gap-5">
+                                <div class="text-center group">
+                                    <button type="button" onclick="toggleQR()" class="circle-action mx-auto">
+                                        <i class="fas fa-qrcode text-xl"></i>
+                                    </button>
+                                    <span class="text-[8px] font-black uppercase mt-3 block text-gray-500 group-hover:text-blue-500">Show QR</span>
+                                </div>
+                                <div class="text-center group">
+                                    <a href="your_qr_here.jpg" download class="circle-action mx-auto">
+                                        <i class="fas fa-download text-xl"></i>
+                                    </a>
+                                    <span class="text-[8px] font-black uppercase mt-3 block text-gray-500 group-hover:text-blue-500">Save QR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="qr-preview" class="hidden h-32 w-32 bg-white p-2 rounded-2xl transform rotate-3 shadow-2xl">
+                            <img src="your_qr_here.jpg" class="h-full w-full rounded-xl object-contain">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="drop-area" class="upload-area h-44 flex flex-col items-center justify-center cursor-pointer group relative overflow-hidden">
+                    <input type="file" id="file-input" class="hidden" accept="image/*" required>
+                    <div class="z-10 text-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-600 group-hover:text-blue-500 transition-all duration-500 mb-4"></i>
+                        <p id="file-status" class="text-[10px] font-black text-gray-500 uppercase tracking-widest px-8">
+                            Drop Receipt or Click to Browse
+                        </p>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full py-7 bg-blue-600 hover:bg-white text-white hover:text-black rounded-[2rem] font-black uppercase text-[11px] tracking-[0.5em] transition-all shadow-2xl shadow-blue-600/20">
+                    Initialize Deployment <i class="fas fa-arrow-right ml-3"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://69a2c8b6be843d692bd239a3.mockapi.io/odersadmin";
+        
+        // URL Data Load
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan') || 'Advanced Node';
+        const price = params.get('price') || '0';
+        document.getElementById('plan-name').innerText = plan;
+        document.getElementById('plan-price').innerText = 'Rs. ' + price;
+
+        function toggleQR() { document.getElementById('qr-preview').classList.toggle('hidden'); }
+
+        // --- Drag & Drop Logic ---
+        const dropArea = document.getElementById('drop-area');
+        const fileInput = document.getElementById('file-input');
+        const fileStatus = document.getElementById('file-status');
+
+        dropArea.onclick = () => fileInput.click();
+
+        ['dragover', 'dragenter'].forEach(e => {
+            dropArea.addEventListener(e, (ev) => { ev.preventDefault(); dropArea.classList.add('active'); });
+        });
+
+        ['dragleave', 'drop'].forEach(e => {
+            dropArea.addEventListener(e, (ev) => { ev.preventDefault(); dropArea.classList.remove('active'); });
+        });
+
+        dropArea.addEventListener('drop', (ev) => {
+            const files = ev.dataTransfer.files;
+            if(files.length) { fileInput.files = files; updateStatus(files[0].name); }
+        });
+
+        fileInput.onchange = () => { if(fileInput.files[0]) updateStatus(fileInput.files[0].name); };
+
+        function updateStatus(name) {
+            fileStatus.innerHTML = `<span class="text-blue-500 font-bold">${name}</span><br><span class="text-[8px] text-gray-400">FILE ATTACHED SUCCESSFULLY</span>`;
+        }
+
+        // --- Database Submission (Zero Error) ---
+        document.getElementById('proCheckoutForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            
+            if(!fileInput.files[0]) return alert("Please upload your payment proof!");
+
+            btn.innerHTML = '<i class="fas fa-circle-notch spinner mr-3"></i> ESTABLISHING NODE SYNC...';
+            btn.disabled = true;
+
+            const reader = new FileReader();
+            reader.readAsDataURL(fileInput.files[0]);
+            reader.onload = async () => {
+                const payload = {
+                    discord: document.getElementById('discord').value,
+                    vps_password: document.getElementById('password').value,
+                    email: document.getElementById('email').value,
+                    plan: plan,
+                    price: 'Rs. ' + price,
+                    screenshot: reader.result,
+                    status: "Pending"
+                };
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(payload)
+                    });
+
+                    if(response.ok) {
+                        btn.innerHTML = 'DEPLOYMENT SUCCESSFUL';
+                        btn.style.background = "#22c55e";
+                        setTimeout(() => { window.location.href = "checkout.html"; }, 2000);
+                    } else { throw new Error('DB_REJECTED'); }
+                } catch (err) {
+                    alert("Database Sync Failed! Admin Console check garnuhos (URL Mismatch).");
+                    btn.disabled = false;
+                    btn.innerHTML = "Initialize Deployment";
+                }
+            };
+        };
+    </script>
+</body>
+</html>

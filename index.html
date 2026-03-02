@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Hosting | Nepal's Next-Gen Hosting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono&display=swap');
+        
+        :root { --primary: #2563eb; --accent: #8b5cf6; }
+        body { background: #000; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px; z-index: -1;
+        }
+
+        /* Glassmorphism Navbar */
+        nav { backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        /* Glow Effects */
+        .glow-blue { box-shadow: 0 0 30px rgba(37, 99, 235, 0.2); }
+        .glow-purple { box-shadow: 0 0 30px rgba(139, 92, 246, 0.2); }
+
+        /* Premium Cards */
+        .node-card {
+            background: rgba(13, 13, 13, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 2rem;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .node-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-12px) scale(1.02);
+            background: rgba(20, 20, 20, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+        }
+
+        .vps-card {
+            background: linear-gradient(165deg, #0a0a0a 0%, #020202 100%);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 2.5rem;
+            transition: all 0.5s ease;
+        }
+        .vps-card:hover { border-color: var(--accent); transform: scale(1.01); }
+
+        .price-tag { font-size: 2.5rem; font-weight: 900; font-style: italic; letter-spacing: -2px; }
+        
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        #console-box::-webkit-scrollbar { width: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <nav class="fixed top-0 left-0 w-full z-[1000] bg-black/50 px-8 py-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <div class="h-10 w-10 bg-blue-600 rounded-xl flex items-center justify-center rotate-3 group-hover:rotate-12 transition-all shadow-[0_0_20px_#2563eb]">
+                    <i class="fas fa-bolt text-white text-lg"></i>
+                </div>
+                <span class="text-2xl font-black italic tracking-tighter uppercase">UNITY<span class="text-blue-500">HOSTING</span></span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="#nodes" class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-blue-500 transition">Minecraft</a>
+                <a href="#vps" class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-purple-500 transition">Cloud VPS</a>
+                <a href="https://panel.unityhosting.xyz" target="_blank" class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-green-500 transition flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-ping"></span> Game Panel
+                </a>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <a href="https://discord.gg/PB9BTeq8nw" class="hidden sm:flex items-center gap-2 bg-[#5865F2]/10 text-[#5865F2] border border-[#5865F2]/20 px-6 py-3 rounded-2xl text-[11px] font-black uppercase hover:bg-[#5865F2] hover:text-white transition-all">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+                <button class="bg-white text-black px-7 py-3 rounded-2xl text-[11px] font-black uppercase hover:bg-blue-600 hover:text-white transition-all shadow-xl shadow-white/5">
+                    Client Portal
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="h-32"></div>
+
+    <section class="max-w-7xl mx-auto px-8 py-10 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            
+            <div class="space-y-12">
+                <div class="relative">
+                    <span class="inline-block bg-blue-600/10 text-blue-500 border border-blue-500/20 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest mb-8">
+                        🚀 Fastest Nodes in Nepal
+                    </span>
+                    <h1 class="text-7xl lg:text-[9rem] font-black italic uppercase tracking-tighter leading-[0.8] mb-10">
+                        NEXT <br> <span class="text-blue-600">LEVEL</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 max-w-md font-medium leading-relaxed">
+                        Experience pure performance with <span class="text-white font-bold">AMD Ryzen 9 7950X</span>. Zero lag, ultra-low latency, and elite DDoS protection.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5">
+                    <div class="p-6 rounded-[2rem] bg-white/5 border border-white/10 group hover:border-blue-500/50 transition-all">
+                        <i class="fas fa-microchip text-blue-500 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                        <h4 class="text-xs font-black uppercase italic">5.7GHz CPU</h4>
+                        <p class="text-[10px] text-gray-500 mt-1 uppercase font-bold">Unmatched Speed</p>
+                    </div>
+                    <div class="p-6 rounded-[2rem] bg-white/5 border border-white/10 group hover:border-purple-500/50 transition-all">
+                        <i class="fas fa-shield-halved text-purple-500 text-3xl mb-4 group-hover:scale-110 transition"></i>
+                        <h4 class="text-xs font-black uppercase italic">DDoS Shield</h4>
+                        <p class="text-[10px] text-gray-500 mt-1 uppercase font-bold">Layer 7 Protection</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -inset-10 bg-blue-600/10 blur-[120px] rounded-full"></div>
+                <div class="relative bg-[#080808] border-2 border-white/10 rounded-[3rem] overflow-hidden shadow-2xl scale-105 lg:scale-110">
+                    <div class="bg-white/5 px-10 py-6 border-b border-white/10 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div id="status-light" class="h-3.5 w-3.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_15px_#22c55e]"></div>
+                            <span id="status-text" class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400">Node-Alpha: Active</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="controlServer('start')" class="bg-green-600/10 text-green-500 p-2.5 px-5 rounded-xl text-[9px] font-black border border-green-600/20 hover:bg-green-600 hover:text-white transition-all">START</button>
+                            <button onclick="controlServer('restart')" class="bg-blue-600/10 text-blue-500 p-2.5 px-5 rounded-xl text-[9px] font-black border border-blue-600/20 hover:bg-blue-600 hover:text-white transition-all">RESTART</button>
+                            <button onclick="controlServer('stop')" class="bg-red-600/10 text-red-500 p-2.5 px-5 rounded-xl text-[9px] font-black border border-red-600/20 hover:bg-red-600 hover:text-white transition-all">STOP</button>
+                        </div>
+                    </div>
+
+                    <div class="p-10 grid grid-cols-2 gap-6">
+                        <div class="bg-black p-6 rounded-[2rem] border border-white/5 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition"></div>
+                            <p class="text-[9px] text-gray-500 font-black uppercase mb-2">CPU Load</p>
+                            <div class="flex items-end gap-2">
+                                <span id="cpu-val" class="text-3xl font-black italic text-blue-500">12.8%</span>
+                                <span class="text-[10px] text-gray-600 mb-1 font-mono">16 Cores</span>
+                            </div>
+                        </div>
+                        <div class="bg-black p-6 rounded-[2rem] border border-white/5 relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-purple-600/5 opacity-0 group-hover:opacity-100 transition"></div>
+                            <p class="text-[9px] text-gray-500 font-black uppercase mb-2">RAM Usage</p>
+                            <div class="flex items-end gap-2">
+                                <span id="ram-val" class="text-3xl font-black italic text-purple-500">4.2GB</span>
+                                <span class="text-[10px] text-gray-600 mb-1 font-mono">DDR5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="console-box" class="mx-10 mb-10 p-6 bg-black rounded-[2rem] border border-white/5 font-mono text-[10px] h-44 overflow-y-auto space-y-2">
+                        <p class="text-blue-500">>> Unity-Pro System Initialized...</p>
+                        <p class="text-gray-500">>> Connecting to Ryzen 9 Node...</p>
+                        <p class="text-green-500">>> Server instance ready on play.unityhosting.xyz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nodes" class="max-w-7xl mx-auto px-8 py-32">
+        <div class="text-center mb-24">
+            <h2 class="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter mb-4">MINECRAFT <span class="text-blue-600">NODES</span></h2>
+            <p class="text-gray-500 font-bold uppercase tracking-widest text-xs">High performance game instances</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div class="node-card p-10">
+                <span class="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] block mb-6">Tier: Dirt</span>
+                <div class="price-tag mb-8">Rs. 249<span class="text-xs text-gray-500 not-italic uppercase ml-2">/mo</span></div>
+                <div class="space-y-4 mb-10">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Ryzen 9 7950X</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 2GB DDR5 RAM</div>
+                    <div class="spec-item"><i class="fas fa-bolt"></i> NVMe Gen5 Storage</div>
+                </div>
+                <button onclick="openCheckout('MC-2GB', '249')" class="w-full py-5 bg-blue-600 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-white hover:text-black transition-all">Deploy Node</button>
+            </div>
+
+            <div class="node-card p-10">
+                <span class="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] block mb-6">Tier: Iron</span>
+                <div class="price-tag mb-8">Rs. 449<span class="text-xs text-gray-500 not-italic uppercase ml-2">/mo</span></div>
+                <div class="space-y-4 mb-10">
+                    <div class="spec-item"><i class="fas fa-microchip"></i> Ryzen 9 1.5 Threads</div>
+                    <div class="spec-item"><i class="fas fa-memory"></i> 4GB DDR5 RAM</div>
+                </div>
+                <button onclick="openCheckout('MC-4GB', '449')" class="w-full py-5 bg-blue-600 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-white hover:text-black transition-all">Deploy Node</button>
+            </div>
+
+            <div class="node-card p-10 border-blue-600 bg-blue-600/5 relative overflow-hidden">
+                <div class="absolute top-5 right-[-35px] bg-blue-600 px-10 py-1 rotate-45 font-black text-[9px] uppercase tracking-widest">Most Popular</div>
+                <span class="text-[10px] font-black uppercase text-blue-500 tracking-[0.3em] block mb-6">Tier: Diamond</span>
+                <div class="price-tag mb-8 text-blue-500">Rs. 1199<span class="text-xs text-gray-400 not-italic uppercase ml-2">/mo</span></div>
+                <div class="space-y-4 mb-10">
+                    <div class="spec-item text-blue-100"><i class="fas fa-microchip"></i> Ryzen 9 4 Dedicated</div>
+                    <div class="spec-item text-blue-100"><i class="fas fa-memory"></i> 12GB DDR5 RAM</div>
+                </div>
+                <button onclick="openCheckout('MC-12GB', '1199')" class="w-full py-5 bg-white text-black rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-blue-600 hover:text-white transition-all">Deploy Elite</button>
+            </div>
+
+            <div class="node-card p-10">
+                <span class="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] block mb-6">Tier: Gold</span>
+                <div class="price-tag mb-8">Rs. 649</div>
+                <div class="space-y-4 mb-10"><div class="spec-item"><i class="fas fa-memory"></i> 6GB DDR5</div><div class="spec-item"><i class="fas fa-microchip"></i> 2 Dedicated</div></div>
+                <button onclick="openCheckout('MC-6GB', '649')" class="w-full py-5 bg-blue-600 rounded-2xl font-black uppercase text-[11px] tracking-widest transition-all">Deploy Node</button>
+            </div>
+
+            <div class="node-card p-10">
+                <span class="text-[10px] font-black uppercase text-gray-500 tracking-[0.3em] block mb-6">Tier: Emerald</span>
+                <div class="price-tag mb-8">Rs. 1549</div>
+                <div class="space-y-4 mb-10"><div class="spec-item"><i class="fas fa-memory"></i> 16GB DDR5</div><div class="spec-item"><i class="fas fa-microchip"></i> High Prio CPU</div></div>
+                <button onclick="openCheckout('MC-16GB', '1549')" class="w-full py-5 bg-blue-600 rounded-2xl font-black uppercase text-[11px] tracking-widest transition-all">Deploy Node</button>
+            </div>
+
+            <div class="node-card p-10 border-purple-600/30">
+                <span class="text-[10px] font-black uppercase text-purple-500 tracking-[0.3em] block mb-6">Tier: Bedrock</span>
+                <div class="price-tag mb-8 text-purple-500">Rs. 2999</div>
+                <div class="space-y-4 mb-10"><div class="spec-item"><i class="fas fa-memory"></i> 32GB DDR5 RAM</div><div class="spec-item"><i class="fas fa-crown"></i> Full Dedicated Node</div></div>
+                <button onclick="openCheckout('MC-32GB', '2999')" class="w-full py-5 bg-purple-600 rounded-2xl font-black uppercase text-[11px] tracking-widest transition-all">Deploy King</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="vps" class="max-w-7xl mx-auto px-8 py-32 bg-white/5 rounded-[4rem] border border-white/5">
+        <div class="flex flex-col lg:flex-row justify-between items-end mb-24 gap-8">
+            <div class="max-w-2xl">
+                <h2 class="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter mb-6">CLOUD <span class="text-purple-500">VPS</span></h2>
+                <p class="text-gray-400 font-medium">Enterprise grade virtualization for high-demand applications. Deploy in seconds across global locations.</p>
+            </div>
+            <div class="bg-black p-4 rounded-2xl border border-white/10 flex gap-4">
+                <div class="flex items-center gap-2 px-4 border-r border-white/10"><div class="h-2 w-2 rounded-full bg-green-500"></div> <span class="text-[10px] font-black uppercase">Singapore</span></div>
+                <div class="flex items-center gap-2 px-4"><div class="h-2 w-2 rounded-full bg-orange-500"></div> <span class="text-[10px] font-black uppercase">India</span></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="vps-card p-12 group">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="h-20 w-20 bg-purple-600/10 rounded-[2rem] flex items-center justify-center border border-purple-500/20 group-hover:rotate-6 transition-all">
+                        <i class="fas fa-globe-asia text-4xl text-purple-500"></i>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-3xl font-black uppercase italic italic">SG-PRO <span class="text-purple-500">v4</span></h3>
+                        <p class="text-[10px] text-gray-500 font-black tracking-widest mt-2 uppercase">Tier-3 Data Center</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mb-12">
+                    <div class="bg-black/40 p-6 rounded-3xl border border-white/5"><p class="text-[9px] text-gray-500 font-bold uppercase mb-2">vCPU Cores</p><p class="text-2xl font-black italic text-white">4 Cores</p></div>
+                    <div class="bg-black/40 p-6 rounded-3xl border border-white/5"><p class="text-[9px] text-gray-500 font-bold uppercase mb-2">RAM</p><p class="text-2xl font-black italic text-white">8GB DDR5</p></div>
+                </div>
+                <button onclick="openCheckout('SG-VPS', '1899')" class="w-full py-6 bg-purple-600 rounded-[2rem] font-black uppercase text-[12px] tracking-widest shadow-2xl shadow-purple-600/30 hover:bg-white hover:text-black transition-all">Provision for Rs. 1899</button>
+            </div>
+
+            <div class="vps-card p-12 group border-orange-500/20">
+                <div class="flex justify-between items-start mb-12">
+                    <div class="h-20 w-20 bg-orange-600/10 rounded-[2rem] flex items-center justify-center border border-orange-500/20 group-hover:rotate-6 transition-all">
+                        <i class="fas fa-satellite-dish text-4xl text-orange-500"></i>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-3xl font-black uppercase italic italic">IN-FAST <span class="text-orange-500">v4</span></h3>
+                        <p class="text-[10px] text-gray-500 font-black tracking-widest mt-2 uppercase">Mumbai DC</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mb-12">
+                    <div class="bg-black/40 p-6 rounded-3xl border border-white/5"><p class="text-[9px] text-gray-500 font-bold uppercase mb-2">Storage</p><p class="text-2xl font-black italic text-white">100GB NVMe</p></div>
+                    <div class="bg-black/40 p-6 rounded-3xl border border-white/5"><p class="text-[9px] text-gray-500 font-bold uppercase mb-2">RAM</p><p class="text-2xl font-black italic text-white">8GB DDR5</p></div>
+                </div>
+                <button onclick="openCheckout('IN-VPS', '1999')" class="w-full py-6 bg-orange-600 rounded-[2rem] font-black uppercase text-[12px] tracking-widest shadow-2xl shadow-orange-600/30 hover:bg-white hover:text-black transition-all">Provision for Rs. 1999</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-24 text-center border-t border-white/5 mt-40">
+        <div class="flex justify-center gap-10 mb-10 text-gray-600">
+            <i class="fab fa-facebook text-xl hover:text-blue-500 cursor-pointer transition"></i>
+            <i class="fab fa-twitter text-xl hover:text-blue-400 cursor-pointer transition"></i>
+            <i class="fab fa-instagram text-xl hover:text-pink-500 cursor-pointer transition"></i>
+        </div>
+        <div class="text-[11px] font-black uppercase tracking-[1.5em] text-gray-800 italic">
+            UNITY HOSTING PRO • EST 2024 • NEPAL
+        </div>
+    </footer>
+
+    <script>
+        const consoleBox = document.getElementById('console-box');
+        const statusLight = document.getElementById('status-light');
+        const statusText = document.getElementById('status-text');
+        const cpuVal = document.getElementById('cpu-val');
+        const ramVal = document.getElementById('ram-val');
+
+        function addLog(msg, color = "text-gray-400") {
+            const p = document.createElement('p');
+            p.className = color;
+            p.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            consoleBox.appendChild(p);
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function controlServer(action) {
+            if (action === 'start') {
+                addLog("Starting server processes...", "text-blue-400");
+                setTimeout(() => {
+                    statusLight.className = "h-3.5 w-3.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_15px_#22c55e]";
+                    statusText.innerText = "Node-Alpha: Active";
+                    cpuVal.innerText = (Math.random() * (15 - 10) + 10).toFixed(1) + "%";
+                    ramVal.innerText = (Math.random() * (5 - 4) + 4).toFixed(1) + "GB";
+                    addLog("Startup finished! Server listening on 25565.", "text-green-500");
+                }, 1000);
+            } else if (action === 'stop') {
+                addLog("Stopping server gracefully...", "text-red-400");
+                setTimeout(() => {
+                    statusLight.className = "h-3.5 w-3.5 rounded-full bg-red-600 shadow-[0_0_15px_#dc2626]";
+                    statusText.innerText = "Node-Alpha: Stopped";
+                    cpuVal.innerText = "0%"; ramVal.innerText = "0GB";
+                    addLog("Server instance offline.", "text-red-500");
+                }, 800);
+            } else if (action === 'restart') {
+                controlServer('stop');
+                setTimeout(() => controlServer('start'), 2000);
+            }
+        }
+
+        function openCheckout(p, pr) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 z-[10000] flex items-center justify-center bg-black/95 backdrop-blur-3xl p-4';
+            modal.innerHTML = `
+                <div class="relative h-[85vh] w-full max-w-[500px] overflow-hidden rounded-[3rem] border border-white/10 bg-[#050505] shadow-2xl">
+                    <button onclick="this.parentElement.parentElement.remove(); document.body.style.overflow='auto';" class="absolute right-8 top-8 z-50 text-4xl text-gray-600 hover:text-white transition">&times;</button>
+                    <iframe src="checkout.html?plan=${p}&price=Rs. ${pr}" class="h-full w-full border-none"></iframe>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            document.body.style.overflow='hidden';
+        }
+    </script>
+</body>
+</html>
